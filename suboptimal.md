@@ -139,37 +139,6 @@ adb install /path/to/game.apk
 
 You can directly install aarch64 games as redroid images ships `libhoudini` translation layer by default.
 
-### Better headless user experience
-
-We are now opening four windows to actually play the game:
-
-1. the terminal window running `run.sh`
-1. the qemu window
-1. the terminal window running `scrcpy`
-1. the scrcpy window
-
-In fact, the first three is unnecessary.
-
-First, install and enable `openssh` in virtual machine.
-
-```bash
-pacman -S openssh
-systemctl enable --now sshd
-```
-
-You can now run `run.sh` in backend and only connect to it with ssh when needed.
-
-```bash
-./run.sh & disown
-ssh -p 2222 <user>@localhost
-```
-
-Second, add `--restart always` option to docker command to make it starts automatically.
-
-Third, add `-nographic` to qemu command to disable the QEMU window.
-
-Fourth, you can avoid scrcpy blocking terminal window by running it from application launchers like `dmenu` or `rofi`.
-
 ## virtio-gpu rutabaga
 
 Rutabaga may be the most exciting one among the three suboptimal approaches.
